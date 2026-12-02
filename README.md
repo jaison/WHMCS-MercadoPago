@@ -45,6 +45,8 @@ Depois ative em **Configurações › Pagamentos › Gateways de pagamento › T
 
 O id do gateway é `mercadopagopro`. Ele convive com outros módulos do Mercado Pago já instalados.
 
+A pasta `modules/gateways/mercadopagopro/` traz o `whmcs.json` e o `logo.png`, que o WHMCS usa para mostrar nome, descrição e logo do módulo em *Apps & Integrations* / *Payment Gateways*. O logo é neutro, só com texto: a marca oficial do Mercado Pago não é distribuída aqui.
+
 ## Configuração
 
 A tela de configuração do gateway explica cada campo em uma linha, com link para o painel do Mercado Pago. No topo fica a URL do webhook, pronta para copiar.

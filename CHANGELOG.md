@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.6
+
+- `whmcs.json` (metadados do módulo no formato oficial do WHMCS): nome, descrição em pt-BR, recursos, categoria Payments, licença MIT, links de suporte e documentação (este repositório) e autor. É o que aparece no modal do gateway em *Apps & Integrations* / *Payment Gateways*.
+- `logo.png`: logo neutro só com texto ("Mercado Pago" / "Checkout Pro"). Não usamos a marca oficial do Mercado Pago, porque não há licença que permita distribuí-la num repositório MIT.
+
 ## 2.0.5
 
 - `deploy.sh`: cada cópia mostra o destino completo (`→ …/modules/gateways/…`) e, embaixo, as linhas do rsync (ou "sem mudanças"); no fim, um resumo com arquivos novos, alterados e removidos. Vale para o `--dry-run` e para o deploy.

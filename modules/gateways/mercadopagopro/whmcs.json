@@ -1,0 +1,34 @@
+{
+  "schema": "1.0",
+  "type": "whmcs-gateways",
+  "name": "mercadopagopro",
+  "license": "MIT",
+  "category": "payments",
+  "description": {
+    "name": "Mercado Pago Checkout Pro",
+    "tagline": "Pix, cartão parcelado, boleto e saldo Mercado Pago no Checkout Pro, com baixa automática.",
+    "long": "Gateway do Mercado Pago Checkout Pro para o WHMCS 9, pela API de Orders. O cliente paga no ambiente do Mercado Pago com Pix, cartão de crédito parcelado, boleto ou saldo em conta e volta para a fatura. A baixa é automática, no retorno do cliente e pelo webhook do evento Order com assinatura verificada, sem baixa em dobro. Registra o valor pago e a taxa do Mercado Pago, faz reembolso total ou parcial pelo WHMCS e tem modos Produção e Teste com credenciais separadas. Só para contas do Mercado Pago Brasil, em BRL.",
+    "features": [
+      "Checkout Pro pela API de Orders (Pix, cartão parcelado, boleto e saldo em conta)",
+      "Baixa automática pelo retorno do cliente e pelo webhook do evento Order, com validação da assinatura",
+      "Valor pago e taxa do Mercado Pago registrados na transação, sem baixa em dobro",
+      "Reembolso total ou parcial pelo WHMCS",
+      "Modos Produção e Teste com credenciais separadas",
+      "3DS com liability shift, parcelas máximas e exclusão do boleto configuráveis"
+    ]
+  },
+  "logo": {
+    "filename": "logo.png"
+  },
+  "support": {
+    "homepage": "https://github.com/jaison/WHMCS-MercadoPago",
+    "learn_more": "https://github.com/jaison/WHMCS-MercadoPago",
+    "docs_url": "https://github.com/jaison/WHMCS-MercadoPago#readme"
+  },
+  "authors": [
+    {
+      "name": "Jaison",
+      "homepage": "https://github.com/jaison/WHMCS-MercadoPago"
+    }
+  ]
+}
