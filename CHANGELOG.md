@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.7
+
+- `logo.png`: logo oficial do Mercado Pago (o do cabeçalho de mercadopago.com.br), no lugar do logo neutro de texto. O uso foi permitido.
+
 ## 2.0.6
 
 - `whmcs.json` (metadados do módulo no formato oficial do WHMCS): nome, descrição em pt-BR, recursos, categoria Payments, licença MIT, links de suporte e documentação (este repositório) e autor. É o que aparece no modal do gateway em *Apps & Integrations* / *Payment Gateways*.

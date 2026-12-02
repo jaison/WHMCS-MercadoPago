@@ -45,7 +45,7 @@ Depois ative em **Configurações › Pagamentos › Gateways de pagamento › T
 
 O id do gateway é `mercadopagopro`. Ele convive com outros módulos do Mercado Pago já instalados.
 
-A pasta `modules/gateways/mercadopagopro/` traz o `whmcs.json` e o `logo.png`, que o WHMCS usa para mostrar nome, descrição e logo do módulo em *Apps & Integrations* / *Payment Gateways*. O logo é neutro, só com texto: a marca oficial do Mercado Pago não é distribuída aqui.
+A pasta `modules/gateways/mercadopagopro/` traz o `whmcs.json` e o `logo.png`, que o WHMCS usa para mostrar nome, descrição e logo do módulo em *Apps & Integrations* / *Payment Gateways*. O logo é o oficial do Mercado Pago (o do cabeçalho de mercadopago.com.br), usado com permissão.
 
 ## Configuração
 
@@ -221,7 +221,7 @@ Os pontos que faltam são deliberados:
 Também não são usados:
 
 - **Modo binário**: não é ativado, para não recusar pagamentos que ficariam pendentes (Pix, análise).
-- **Logos oficiais**: o botão usa só texto, porque o pacote não inclui a marca do Mercado Pago.
+- **Logos oficiais**: o logo do Mercado Pago aparece no admin (modal do gateway); o botão da fatura ainda usa só texto.
 
 ## Testes
 
