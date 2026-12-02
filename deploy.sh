@@ -3,7 +3,7 @@
 #
 # Uso:
 #   ./deploy.sh                       # deploy em ~/public_html (pede confirmação)
-#   ./deploy.sh --dry-run             # mostra o que mudaria, sem copiar
+#   ./deploy.sh --dry-run             # mostra o que mudaria, sem copiar (destino completo de cada cópia e resumo)
 #   ./deploy.sh --yes                 # sem confirmação
 #   WHMCS=/outro/caminho ./deploy.sh  # outro destino
 #
@@ -58,9 +58,36 @@ fi
 RSYNC=( rsync -a --chmod=D755,F644 --itemize-changes --exclude='.DS_Store' --exclude='*.log' --exclude='*.bak' )
 [[ $DRY -eq 1 ]] && RSYNC+=( --dry-run )
 
+# Cada cópia mostra o destino completo e, embaixo, as linhas do rsync (ou "sem mudanças").
+NEW=0; CHANGED=0; REMOVED=0
+copy() { # copy <origem> <destino> <rótulo> [opções extras do rsync]
+  local src="$1" dst="$2" label="$3"; shift 3
+  echo "→ $label"
+  local out
+  out="$("${RSYNC[@]}" "$@" "$src" "$dst")"
+  if [[ -z "$out" ]]; then
+    echo "    sem mudanças"
+    return
+  fi
+  while IFS= read -r line; do
+    echo "    $line"
+    case "$line" in
+      '*deleting'*) REMOVED=$((REMOVED + 1)) ;;
+      [\>c]f+++++++++*) NEW=$((NEW + 1)) ;;
+      [\>c]f*) CHANGED=$((CHANGED + 1)) ;;
+    esac
+  done <<< "$out"
+}
+
 for f in "${FILES[@]}"; do
-  "${RSYNC[@]}" "$SRC/$f" "$WHMCS/$f"
+  copy "$SRC/$f" "$WHMCS/$f" "$WHMCS/$f"
 done
 mkdir -p "$WHMCS/$DIR_REL"
-"${RSYNC[@]}" --delete "$SRC/$DIR_REL/" "$WHMCS/$DIR_REL/"
-[[ $DRY -eq 0 ]] && echo "Deploy concluído."
+copy "$SRC/$DIR_REL/" "$WHMCS/$DIR_REL/" "$WHMCS/$DIR_REL/ (espelhada, --delete)" --delete
+
+if [[ $DRY -eq 1 ]]; then
+  echo "Resumo (simulação): $NEW novo(s), $CHANGED alterado(s), $REMOVED removido(s)."
+else
+  echo "Resumo: $NEW novo(s), $CHANGED alterado(s), $REMOVED removido(s)."
+  echo "Deploy concluído."
+fi

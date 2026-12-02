@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.5
+
+- `deploy.sh`: cada cópia mostra o destino completo (`→ …/modules/gateways/…`) e, embaixo, as linhas do rsync (ou "sem mudanças"); no fim, um resumo com arquivos novos, alterados e removidos. Vale para o `--dry-run` e para o deploy.
+
 ## 2.0.4
 
 - Documentação: índice no topo do README e novas seções:

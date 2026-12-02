@@ -37,7 +37,7 @@ modules/gateways/callback/mercadopagopro.php
 Ou, com acesso ao servidor, use o script, que faz backup antes de copiar:
 
 ```bash
-./deploy.sh --dry-run                       # mostra o que vai mudar
+./deploy.sh --dry-run                       # mostra o destino de cada cópia, o que muda e um resumo
 WHMCS=/caminho/do/whmcs ./deploy.sh         # copia (pede confirmação)
 ```
 
